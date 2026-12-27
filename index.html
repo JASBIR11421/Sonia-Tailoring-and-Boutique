@@ -94,6 +94,7 @@
         data-hi="कासा इविवा Q-401, चौथी मंजिल, गुरुद्वारे के पास, डाउनटाउन पलावा, डोंबिवली ईस्ट में एक्सपर्ट सिलाई, कस्टम फिटिंग, साड़ी फॉल-पिको, अल्टरेशन और मिनी पार्लर सेवाएं।">
         Expert stitching, custom fitting, saree fall &amp; pico, alterations, and mini parlour services at Casa Eviva Q-401, 4th Floor, Near Gurudwara, Downtown Palava, Dombivli East.
       </p>
+      <p class="text-sm text-amber-200 mb-4"><span>⭐ 5.0 (32 Google ratings)</span> · <span data-en="Open daily 9 AM to 9 PM" data-hi="रोज़ सुबह 9 से रात 9 बजे तक">Open daily 9 AM to 9 PM</span></p>
       <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
         <a href="#catalog" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#3b0815] font-semibold text-sm shadow-lg transition"
           data-en="Browse Rate List" data-hi="रेट लिस्ट देखें">
@@ -123,9 +124,9 @@
             Services &amp; Rate List
           </h3>
           <p class="text-xs text-stone-600 mt-0.5"
-            data-en="Tap any photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag"
-            data-hi="ज़ूम करने के लिए फोटो पर टैप करें • ❤️ से पसंद सेव करें • बुकिंग बैग में आइटम जोड़ें">
-            Tap any photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag
+            data-en="Swipe left/right to see more • Tap photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag"
+            data-hi="और देखने के लिए बाएँ-दाएँ स्वाइप करें • फोटो पर टैप करें • ❤️ से पसंद सेव करें • बुकिंग बैग में आइटम जोड़ें">
+            Swipe left/right to see more • Tap photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag
           </p>
         </div>
 
@@ -137,12 +138,6 @@
               class="w-full pl-9 pr-3 py-2 rounded-xl border border-amber-300/90 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
             <span class="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
           </div>
-          <select id="sortSelect" onchange="renderItems()"
-            class="px-3 py-2 rounded-xl border border-amber-300/90 bg-white text-xs sm:text-sm font-medium text-[#5a0f22] focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30">
-            <option value="default" data-en="Sort: Default" data-hi="क्रम: डिफ़ॉल्ट">Sort: Default</option>
-            <option value="low" data-en="Price: Low to High" data-hi="कीमत: कम से ज़्यादा">Price: Low to High</option>
-            <option value="high" data-en="Price: High to Low" data-hi="कीमत: ज़्यादा से कम">Price: High to Low</option>
-          </select>
         </div>
       </div>
 
@@ -150,7 +145,7 @@
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="filterButtons"></div>
 
       <!-- Cards Grid -->
-      <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="itemsGrid" class="space-y-7"></div>
       <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-amber-200">
         <div class="text-4xl mb-2">🧵</div>
         <p class="font-semibold text-[#5a0f22]" data-en="No services found" data-hi="कोई सेवा नहीं मिली">No services found</p>
@@ -240,11 +235,11 @@
         <div>
           <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="Visit Purpose" data-hi="आने का कारण">Visit Purpose</label>
           <select id="apptType" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30">
-            <option value="Measurement & Stitching">Measurement &amp; Stitching</option>
-            <option value="Trial / Fitting">Trial / Fitting</option>
-            <option value="Bridal Consultation">Bridal Consultation</option>
-            <option value="Mini Parlour / Waxing">Mini Parlour / Waxing</option>
-            <option value="Mehndi Booking">Mehndi Booking</option>
+            <option value="Measurement & Stitching" data-en="Measurement &amp; Stitching" data-hi="नाप एवं सिलाई">Measurement &amp; Stitching</option>
+            <option value="Trial / Fitting" data-en="Trial / Fitting" data-hi="ट्रायल / फिटिंग">Trial / Fitting</option>
+            <option value="Bridal Consultation" data-en="Bridal Consultation" data-hi="ब्राइडल सलाह">Bridal Consultation</option>
+            <option value="Mini Parlour / Waxing" data-en="Mini Parlour / Waxing" data-hi="मिनी पार्लर / वैक्सिंग">Mini Parlour / Waxing</option>
+            <option value="Mehndi Booking" data-en="Mehndi Booking" data-hi="मेहंदी बुकिंग">Mehndi Booking</option>
           </select>
         </div>
         <div>
@@ -266,6 +261,18 @@
       </div>
     </section>
 
+    <section id="reviews" class="bg-white rounded-2xl shadow-md border gold-border p-5 sm:p-7 space-y-3">
+      <h3 class="font-royal text-xl font-bold text-[#5a0f22]" data-en="Reviews and Ratings" data-hi="रिव्यू और रेटिंग">Reviews and Ratings</h3>
+      <div id="reviewList" class="flex gap-4 overflow-x-auto snap-x"></div>
+      <select id="revStars" aria-label="Rating" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm bg-white">
+        <option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option>
+      </select>
+      <input id="revName" placeholder="Your name / आपका नाम" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm">
+      <textarea id="revText" rows="3" placeholder="Your review / आपका रिव्यू" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm"></textarea>
+      <button onclick="sendReview()" class="w-full py-2.5 rounded-xl bg-green-600 text-white font-semibold text-sm" data-en="Send review on WhatsApp" data-hi="रिव्यू व्हाट्सएप पर भेजें">Send review on WhatsApp</button>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJ5-Hi_uqV5zsRJW8MJDxsbs8" target="_blank" rel="noopener" class="block text-center py-2.5 rounded-xl bg-amber-400 text-[#3b0815] font-semibold text-sm" data-en="Post a review on Google" data-hi="Google पर रिव्यू लिखें">Post a review on Google</a>
+    </section>
+
     <!-- Contact & Location -->
     <section class="bg-royal text-white rounded-2xl p-6 shadow-md border gold-border grid md:grid-cols-2 gap-6 items-center">
       <div>
@@ -278,6 +285,9 @@
           Downtown Palava, Lodha Palava Phase 2, Dombivli East
         </p>
         <p class="text-sm text-amber-200 font-semibold mt-3">📞 +91 9588304113</p>
+        <p class="text-sm text-amber-100 mt-2" data-en="Open daily: 9 AM to 9 PM" data-hi="रोज़ खुला: सुबह 9 से रात 9 बजे तक">Open daily: 9 AM to 9 PM</p>
+        <p class="text-sm text-amber-200 font-semibold mt-2">⭐ 5.0 · 32 Google ratings</p>
+        <a href="https://maps.app.goo.gl/qnj2uph3pkyDr1Hy6?g_st=iw" target="_blank" rel="noopener" class="inline-block mt-1 text-sm underline text-amber-100" data-en="Read all reviews on Google" data-hi="Google पर सभी रिव्यू पढ़ें">Read all reviews on Google</a>
       </div>
       <div class="flex flex-wrap gap-3 md:justify-end">
         <a href="tel:+919588304113" class="px-5 py-2.5 rounded-xl bg-white text-[#5a0f22] font-semibold text-sm shadow hover:bg-amber-50 transition"
@@ -343,6 +353,8 @@
         <span data-en="Add +₹50 extra charge (as per custom design)" data-hi="डिज़ाइन के अनुसार +₹50 अतिरिक्त शुल्क जोड़ें">Add +₹50 extra charge (as per custom design)</span>
       </label>
 
+      <p id="extraAddedNote" class="hidden text-[11px] text-green-700" data-en="₹50 design charge is already included in your custom item." data-hi="₹50 डिज़ाइन शुल्क आपके कस्टम आइटम में पहले से जुड़ा है।">₹50 design charge is already included in your custom item.</p>
+
       <div class="flex items-center justify-between pt-2 border-t border-stone-100">
         <span class="text-sm font-medium text-stone-600" data-en="Estimated Total" data-hi="अनुमानित कुल">Estimated Total</span>
         <span class="text-2xl font-bold text-[#5a0f22]" id="bagTotal">₹0</span>
@@ -384,14 +396,14 @@
     let currentLang = 'en';
     let currentFilter = 'all';
     let showFavOnly = false;
-    let selectedSlot = '5:30 PM';
+    let selectedSlot = '5:00 PM';
     let currentLightboxId = null;
 
     let favorites = new Set(JSON.parse(localStorage.getItem('sonia_favs') || '[]'));
     // bag entries: { key, id, name_en, name_hi, price, qty, note }
     let bag = JSON.parse(localStorage.getItem('sonia_bag') || '[]');
 
-    const timeSlots = ['10:00 AM', '12:00 PM', '3:00 PM', '5:30 PM', '7:00 PM'];
+    const timeSlots = ['9:00 AM', '11:00 AM', '1:00 PM', '3:00 PM', '5:00 PM', '7:00 PM', '8:00 PM'];
 
     const categories = [
       { id: 'all', en: 'All', hi: 'सभी' },
@@ -498,7 +510,6 @@
 
     function getVisibleItems() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const sort = document.getElementById('sortSelect').value;
       let list = items.filter(i => {
         if (showFavOnly && !favorites.has(i.id)) return false;
         if (!showFavOnly && currentFilter !== 'all' && i.cat !== currentFilter) return false;
@@ -508,8 +519,6 @@
         }
         return true;
       });
-      if (sort === 'low') list.sort((a, b) => (a.price ?? 99999) - (b.price ?? 99999));
-      if (sort === 'high') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
       return list;
     }
 
@@ -526,14 +535,14 @@
       }
       empty.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(item => {
+      const card = item => {
         const title = currentLang === 'en' ? item.en : item.hi;
         const desc = currentLang === 'en' ? item.desc_en : item.desc_hi;
         const priceLabel = item.price !== null ? `₹${item.price}` : (currentLang === 'en' ? 'On Inquiry' : 'पूछताछ पर');
         const isFav = favorites.has(item.id);
         const inBag = bag.find(b => b.id === item.id && !b.note);
         return `
-          <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border ${inBag ? 'border-green-600 ring-1 ring-green-200' : 'border-amber-200/80'} transition flex flex-col">
+          <div class="card-hover shrink-0 snap-start w-[78%] sm:w-72 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border ${inBag ? 'border-green-600 ring-1 ring-green-200' : 'border-amber-200/80'} transition flex flex-col">
             <div class="relative aspect-[4/3] bg-amber-50/70 overflow-hidden cursor-pointer" onclick="openLightbox(${item.id})">
               <img src="${item.img}" alt="${title}" loading="lazy"
                 class="sample-crop"
@@ -572,7 +581,29 @@
             </div>
           </div>
         `;
+      };
+
+      // keep each row where the visitor left it
+      const pos = {};
+      grid.querySelectorAll('[data-row]').forEach(r => pos[r.dataset.row] = r.scrollLeft);
+      const arrow = (cat, dir, sign) => `<button type="button" aria-label="${dir < 0 ? 'Previous' : 'Next'}" onclick="scrollRow('${cat}', ${dir})" class="w-8 h-8 rounded-full border border-amber-300 bg-white text-[#5a0f22] font-bold">${sign}</button>`;
+      grid.innerHTML = categories.map(c => {
+        const group = filtered.filter(i => i.cat === c.id);
+        if (!group.length) return '';
+        return `<div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h4 class="font-bold text-[#5a0f22]">${currentLang === 'en' ? c.en : c.hi} (${group.length})</h4>
+            <div class="flex gap-2">${arrow(c.id, -1, '‹')}${arrow(c.id, 1, '›')}</div>
+          </div>
+          <div data-row="${c.id}" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3">${group.map(card).join('')}</div>
+        </div>`;
       }).join('');
+      grid.querySelectorAll('[data-row]').forEach(r => r.scrollLeft = pos[r.dataset.row] || 0);
+    }
+
+    function scrollRow(cat, dir) {
+      const row = document.querySelector(`[data-row="${cat}"]`);
+      row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: 'smooth' });
     }
 
     function toggleFav(id) {
@@ -624,7 +655,13 @@
     function renderBag() {
       const list = document.getElementById('bagItemsList');
       const totalCount = bag.reduce((s, b) => s + b.qty, 0);
-      const extraOrder = document.getElementById('bagExtraDesign').checked ? 50 : 0;
+      const extraBox = document.getElementById('bagExtraDesign');
+      const hasExtra = bag.some(b => (b.note || '').includes('Extra design +₹50'));
+      if (hasExtra) extraBox.checked = false;
+      extraBox.disabled = hasExtra;
+      extraBox.parentElement.classList.toggle('opacity-50', hasExtra);
+      document.getElementById('extraAddedNote').classList.toggle('hidden', !hasExtra);
+      const extraOrder = extraBox.checked ? 50 : 0;
       const subtotal = bag.reduce((s, b) => s + ((b.price || 0) * b.qty), 0);
       const total = bag.length > 0 ? subtotal + extraOrder : 0;
 
@@ -642,19 +679,19 @@
         return;
       }
 
-      list.innerHTML = bag.map(b => {
+      list.innerHTML = bag.map((b, i) => {
         const name = currentLang === 'en' ? b.name_en : b.name_hi;
         const unitLabel = b.price !== null ? `₹${b.price}` : (currentLang === 'en' ? 'On Inquiry' : 'पूछताछ पर');
         return `<div class="bg-white rounded-xl p-3 border border-amber-200/80 shadow-sm flex items-center justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold text-[#5a0f22] truncate">${name}</div>
-            ${b.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">${b.note}</div>` : ''}
+            ${b.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">${b.note.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>` : ''}
             <div class="text-xs text-stone-500 mt-0.5">${unitLabel}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="changeQty('${b.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-amber-100 text-[#5a0f22] font-bold hover:bg-amber-200">−</button>
+            <button onclick="changeQty(bag[${i}].key, -1)" class="w-7 h-7 rounded-lg bg-amber-100 text-[#5a0f22] font-bold hover:bg-amber-200">−</button>
             <span class="w-6 text-center text-sm font-semibold">${b.qty}</span>
-            <button onclick="changeQty('${b.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-[#5a0f22] text-amber-200 font-bold hover:bg-[#3b0815]">+</button>
+            <button onclick="changeQty(bag[${i}].key, 1)" class="w-7 h-7 rounded-lg bg-[#5a0f22] text-amber-200 font-bold hover:bg-[#3b0815]">+</button>
           </div>
         </div>`;
       }).join('');
@@ -742,6 +779,11 @@ Estimated Total (priced items only): ₹${total}${hasInquiry ? '\n(Some selected
     }
 
     // Appointment Picker
+    function localToday() {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+
     function renderTimeSlots() {
       const wrap = document.getElementById('timeSlots');
       wrap.innerHTML = timeSlots.map(slot => {
@@ -761,12 +803,43 @@ Estimated Total (priced items only): ₹${total}${hasInquiry ? '\n(Some selected
       const name = document.getElementById('apptName').value.trim();
       const type = document.getElementById('apptType').value;
       const date = document.getElementById('apptDate').value;
+      if (date && date < localToday()) {
+        showToast(currentLang === 'en' ? 'Please choose today or a later date' : 'कृपया आज या आगे की तारीख चुनें');
+        return;
+      }
       const msg = `Hello Sonia Boutique & Tailors,
 I would like to book an appointment:
 • Name: ${name || 'Customer'}
 • Service: ${type}
 • Date: ${date || 'To be confirmed'}
 • Preferred Time: ${selectedSlot}`;
+      window.open('https://wa.me/919588304113?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // Reviews: add approved customer reviews here, e.g. { name: 'Name', stars: 5, text: 'Review' },
+    const reviews = [];
+
+    function renderReviews() {
+      const list = document.getElementById('reviewList');
+      list.textContent = '';
+      reviews.forEach(r => {
+        const box = document.createElement('div');
+        box.className = 'shrink-0 snap-start w-[78%] sm:w-72 p-4 rounded-xl border border-amber-200 text-sm whitespace-pre-line';
+        box.textContent = `${'★'.repeat(r.stars)}\n${r.text}\n- ${r.name}`;
+        list.appendChild(box);
+      });
+    }
+    renderReviews();
+
+    function sendReview() {
+      const name = document.getElementById('revName').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if (!name || !text) {
+        showToast(currentLang === 'en' ? 'Please write your name and review' : 'कृपया नाम और रिव्यू लिखें');
+        return;
+      }
+      const stars = document.getElementById('revStars').value;
+      const msg = `Review for the website\nRating: ${stars}/5\nName: ${name}\n${text}\nYou may show this on your website.`;
       window.open('https://wa.me/919588304113?text=' + encodeURIComponent(msg), '_blank');
     }
 
@@ -817,6 +890,10 @@ I would like to book an appointment:
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
       document.getElementById('searchInput').placeholder = currentLang === 'en' ? 'Search blouse, suit, wax...' : 'ब्लाउज़, सूट, वैक्स खोजें...';
+      const hi = currentLang === 'hi';
+      document.getElementById('customNote').placeholder = hi ? 'जैसे: बोट नेक, कोहनी तक स्लीव, डोरी' : 'e.g. Boat neck, Elbow sleeve, Dori';
+      document.getElementById('apptName').placeholder = hi ? 'अपना नाम लिखें' : 'Enter your name';
+      document.getElementById('bagCustomerName').placeholder = hi ? 'आपका नाम (वैकल्पिक)' : 'Your Name (optional)';
       renderFilters();
       renderItems();
       populateBuilder();
@@ -824,8 +901,8 @@ I would like to book an appointment:
     }
 
     // Set default appointment date to today
-    const today = new Date();
-    document.getElementById('apptDate').value = today.toISOString().split('T')[0];
+    const dateInput = document.getElementById('apptDate');
+    dateInput.min = dateInput.value = localToday();
 
     renderFilters();
     renderItems();
