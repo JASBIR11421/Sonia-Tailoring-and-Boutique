@@ -16,6 +16,7 @@
       --gold-light: #f3dc8a;
       --cream: #fff9f0;
     }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
       background-color: var(--cream);
@@ -32,25 +33,45 @@
       object-position: top center;
       transform: scale(1.04);
       transform-origin: top center;
+      transition: transform 0.35s ease;
     }
+    .card-hover:hover .sample-crop {
+      transform: scale(1.08);
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen pb-24">
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-royal text-white shadow-lg border-b border-yellow-600/40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div>
-        <h1 class="font-royal text-lg sm:text-xl font-bold tracking-wide gold-text">Sonia Boutique &amp; Tailors</h1>
-        <p class="text-[11px] sm:text-xs text-amber-100/90" data-en="Stitched with Perfection • Palava, Dombivli East" data-hi="सिलाई में सफ़ाई, डिज़ाइन में सच्चाई • पलावा, डोंबिवली ईस्ट">Stitched with Perfection • Palava, Dombivli East</p>
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="font-royal text-base sm:text-xl font-bold tracking-wide gold-text truncate">Sonia Boutique &amp; Tailors</h1>
+        <p class="text-[10px] sm:text-xs text-amber-100/90 truncate" data-en="Stitched with Perfection • Palava, Dombivli East" data-hi="सिलाई में सफ़ाई, डिज़ाइन में सच्चाई • पलावा, डोंबिवली ईस्ट">Stitched with Perfection • Palava, Dombivli East</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-[#3b0815] hover:bg-amber-300 transition shadow">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="favFilterBtn" onclick="toggleFavView()" title="Saved Favorites"
+          class="relative px-2.5 py-1.5 rounded-full text-xs font-semibold border border-amber-300/60 text-amber-100 hover:bg-white/10 transition flex items-center gap-1">
+          <span>❤️</span>
+          <span id="favCountBadge" class="text-[11px]">0</span>
+        </button>
+        <button onclick="openBag()" class="relative px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-[#3b0815] hover:bg-amber-300 transition shadow flex items-center gap-1">
+          <span>🛍️</span>
+          <span class="hidden sm:inline" data-en="Bag" data-hi="बैग">Bag</span>
+          <span id="bagCountBadge" class="bg-[#5a0f22] text-amber-200 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="langToggle" onclick="toggleLang()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 border border-amber-300/50 text-amber-100 hover:bg-white/25 transition">
           हिंदी
         </button>
-        <a href="tel:+919588304113" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-300/60 text-amber-100 hover:bg-white/10 transition">
-          📞 9588304113
-        </a>
       </div>
     </div>
   </header>
@@ -73,74 +94,175 @@
         data-hi="कासा इविवा Q-401, चौथी मंजिल, गुरुद्वारे के पास, डाउनटाउन पलावा, डोंबिवली ईस्ट में एक्सपर्ट सिलाई, कस्टम फिटिंग, साड़ी फॉल-पिको, अल्टरेशन और मिनी पार्लर सेवाएं।">
         Expert stitching, custom fitting, saree fall &amp; pico, alterations, and mini parlour services at Casa Eviva Q-401, 4th Floor, Near Gurudwara, Downtown Palava, Dombivli East.
       </p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/919588304113?text=Hello%20Sonia%20Boutique%20%26%20Tailors%2C%20I%20would%20like%20to%20book%20a%20stitching%20service." target="_blank"
-          class="px-5 py-2.5 rounded-full bg-green-600 hover:bg-green-500 text-white font-semibold text-sm shadow-lg transition">
-          WhatsApp: +91 9588304113
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        <a href="#catalog" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#3b0815] font-semibold text-sm shadow-lg transition"
+          data-en="Browse Rate List" data-hi="रेट लिस्ट देखें">
+          Browse Rate List
         </a>
-        <a href="https://maps.app.goo.gl/qnj2uph3pkyDr1Hy6?g_st=iw" target="_blank"
-          class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-[#3b0815] font-semibold text-sm shadow-lg transition"
-          data-en="📍 Google Maps Location" data-hi="📍 गूगल मैप्स लोकेशन">
-          📍 Google Maps Location
+        <a href="#customizer" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-amber-300/60 text-amber-100 font-semibold text-sm transition"
+          data-en="✨ Custom Builder" data-hi="✨ कस्टम ऑर्डर बिल्डर">
+          ✨ Custom Builder
+        </a>
+        <a href="#appointment" class="px-5 py-2.5 rounded-full bg-green-600 hover:bg-green-500 text-white font-semibold text-sm shadow-lg transition"
+          data-en="📅 Book Appointment" data-hi="📅 अपॉइंटमेंट बुक करें">
+          📅 Book Appointment
         </a>
       </div>
     </div>
   </section>
 
   <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
 
-    <!-- Filter Bar -->
-    <section>
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+    <!-- Catalog & Smart Filters -->
+    <section id="catalog">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
         <div>
           <h3 class="font-royal text-xl sm:text-2xl font-bold text-[#5a0f22]"
             data-en="Services & Rate List" data-hi="सेवाएं एवं रेट लिस्ट">
             Services &amp; Rate List
           </h3>
-          <p class="text-xs text-stone-600"
-            data-en="Tap any image to zoom • Select items to estimate your total on WhatsApp"
-            data-hi="ज़ूम करने के लिए फोटो पर टैप करें • व्हाट्सएप अनुमान के लिए आइटम चुनें">
-            Tap any image to zoom • Select items to estimate your total on WhatsApp
+          <p class="text-xs text-stone-600 mt-0.5"
+            data-en="Tap any photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag"
+            data-hi="ज़ूम करने के लिए फोटो पर टैप करें • ❤️ से पसंद सेव करें • बुकिंग बैग में आइटम जोड़ें">
+            Tap any photo to zoom • Save favorites with ❤️ • Add multiple items to your Booking Bag
           </p>
         </div>
-        <div class="flex flex-wrap gap-2" id="filterButtons"></div>
+
+        <!-- Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-56">
+            <input type="text" id="searchInput" oninput="renderItems()"
+              placeholder="Search blouse, suit, wax..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-amber-300/90 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
+            <span class="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
+          </div>
+          <select id="sortSelect" onchange="renderItems()"
+            class="px-3 py-2 rounded-xl border border-amber-300/90 bg-white text-xs sm:text-sm font-medium text-[#5a0f22] focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30">
+            <option value="default" data-en="Sort: Default" data-hi="क्रम: डिफ़ॉल्ट">Sort: Default</option>
+            <option value="low" data-en="Price: Low to High" data-hi="कीमत: कम से ज़्यादा">Price: Low to High</option>
+            <option value="high" data-en="Price: High to Low" data-hi="कीमत: ज़्यादा से कम">Price: High to Low</option>
+          </select>
+        </div>
       </div>
+
+      <!-- Category Chips -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="filterButtons"></div>
 
       <!-- Cards Grid -->
       <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-amber-200">
+        <div class="text-4xl mb-2">🧵</div>
+        <p class="font-semibold text-[#5a0f22]" data-en="No services found" data-hi="कोई सेवा नहीं मिली">No services found</p>
+        <p class="text-xs text-stone-500 mt-1" data-en="Try clearing your search or switching category." data-hi="सर्च साफ़ करें या दूसरी कैटेगरी चुनें।">Try clearing your search or switching category.</p>
+      </div>
     </section>
 
-    <!-- WhatsApp Estimator -->
-    <section class="bg-white rounded-2xl shadow-md border gold-border p-5 sm:p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h3 class="font-royal text-lg sm:text-xl font-bold text-[#5a0f22]"
-            data-en="Quick Order Estimator" data-hi="त्वरित ऑर्डर अनुमान">
-            Quick Order Estimator
-          </h3>
-          <p class="text-xs text-stone-600 mt-0.5" id="selectedSummary"
-            data-en="Select items from the list above to calculate your approximate total."
-            data-hi="अपना अनुमानित कुल खर्च जानने के लिए ऊपर से आइटम चुनें।">
-            Select items from the list above to calculate your approximate total.
-          </p>
-          <label class="inline-flex items-center gap-2 mt-3 text-sm text-stone-700 cursor-pointer">
-            <input type="checkbox" id="extraDesignToggle" onchange="updateEstimate()" class="accent-[#5a0f22] w-4 h-4">
-            <span data-en="Add +₹50 extra charge (as per custom design)" data-hi="डिज़ाइन के अनुसार +₹50 अतिरिक्त शुल्क जोड़ें">
-              Add +₹50 extra charge (as per custom design)
-            </span>
-          </label>
-        </div>
-        <div class="flex items-center gap-4">
-          <div class="text-right">
-            <div class="text-xs text-stone-500" data-en="Estimated Total" data-hi="अनुमानित कुल">Estimated Total</div>
-            <div class="text-2xl font-bold text-[#5a0f22]" id="totalPrice">₹0</div>
+    <!-- Interactive Custom Order & Price Builder -->
+    <section id="customizer" class="bg-white rounded-2xl shadow-md border gold-border p-5 sm:p-7">
+      <div class="mb-5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-[#5a0f22] mb-2"
+          data-en="Interactive Price Builder" data-hi="इंटरैक्टिव प्राइस बिल्डर">Interactive Price Builder</span>
+        <h3 class="font-royal text-xl sm:text-2xl font-bold text-[#5a0f22]"
+          data-en="Customize Your Outfit" data-hi="अपना आउटफिट कस्टमाइज़ करें">Customize Your Outfit</h3>
+        <p class="text-xs text-stone-600 mt-0.5"
+          data-en="Pick a base garment, add design options, and add directly to your Booking Bag."
+          data-hi="बेस आइटम चुनें, डिज़ाइन ऑप्शन जोड़ें और सीधे बुकिंग बैग में सेव करें।">
+          Pick a base garment, add design options, and add directly to your Booking Bag.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="1. Choose Base Service" data-hi="1. बेस सेवा चुनें">1. Choose Base Service</label>
+              <select id="customBase" onchange="updateBuilder()"
+                class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-amber-50/40 text-sm font-medium text-[#5a0f22] focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="2. Neck / Sleeve Style Note" data-hi="2. नेक / स्लीव डिज़ाइन नोट">2. Neck / Sleeve Style Note</label>
+              <input type="text" id="customNote" placeholder="e.g. Boat neck, Elbow sleeve, Dori"
+                class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
+            </div>
           </div>
-          <button onclick="sendWhatsApp()" class="px-5 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white text-sm font-semibold shadow transition"
-            data-en="Send on WhatsApp" data-hi="व्हाट्सएप पर भेजें">
-            Send on WhatsApp
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50/60 text-xs sm:text-sm cursor-pointer hover:bg-amber-100/70 transition">
+              <input type="checkbox" id="optExtraDesign" onchange="updateBuilder()" class="accent-[#5a0f22] w-4 h-4">
+              <span data-en="Extra Custom Design (+₹50)" data-hi="एक्स्ट्रा कस्टम डिज़ाइन (+₹50)">Extra Custom Design (+₹50)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50/60 text-xs sm:text-sm cursor-pointer hover:bg-amber-100/70 transition">
+              <input type="checkbox" id="optUrgent" onchange="updateBuilder()" class="accent-[#5a0f22] w-4 h-4">
+              <span data-en="Urgent / Priority Fitting note" data-hi="अर्जेंट फिटिंग नोट">Urgent / Priority Fitting note</span>
+            </label>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50/60 text-xs sm:text-sm cursor-pointer hover:bg-amber-100/70 transition">
+              <input type="checkbox" id="optPadding" onchange="updateBuilder()" class="accent-[#5a0f22] w-4 h-4">
+              <span data-en="Need Padding / Astar advice" data-hi="पैडिंग / अस्तर सलाह चाहिए">Need Padding / Astar advice</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-royal text-white rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-amber-200/90" data-en="Estimated Item Price" data-hi="अनुमानित कीमत">Estimated Item Price</div>
+            <div class="text-3xl font-bold gold-text mt-1" id="builderPrice">₹250</div>
+            <p class="text-[11px] text-amber-100/80 mt-2" data-en="Final price may vary slightly depending on fabric and embroidery." data-hi="कपड़े और वर्क के अनुसार अंतिम रेट में थोड़ा अंतर हो सकता है।">
+              Final price may vary slightly depending on fabric and embroidery.
+            </p>
+          </div>
+          <button onclick="addCustomToBag()" class="mt-4 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#3b0815] font-bold text-sm transition shadow"
+            data-en="+ Add Custom Item to Bag" data-hi="+ कस्टम आइटम बैग में जोड़ें">
+            + Add Custom Item to Bag
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Appointment Slot Picker -->
+    <section id="appointment" class="bg-white rounded-2xl shadow-md border gold-border p-5 sm:p-7">
+      <div class="mb-5">
+        <h3 class="font-royal text-xl sm:text-2xl font-bold text-[#5a0f22]"
+          data-en="Book an Appointment" data-hi="अपॉइंटमेंट बुक करें">Book an Appointment</h3>
+        <p class="text-xs text-stone-600 mt-0.5"
+          data-en="Pick your preferred service, date, and time slot to confirm quickly on WhatsApp."
+          data-hi="व्हाट्सएप पर तुरंत पुष्टि के लिए अपनी पसंदीदा सेवा, तारीख और समय चुनें।">
+          Pick your preferred service, date, and time slot to confirm quickly on WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+          <input type="text" id="apptName" placeholder="Enter your name"
+            class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="Visit Purpose" data-hi="आने का कारण">Visit Purpose</label>
+          <select id="apptType" class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30">
+            <option value="Measurement & Stitching">Measurement &amp; Stitching</option>
+            <option value="Trial / Fitting">Trial / Fitting</option>
+            <option value="Bridal Consultation">Bridal Consultation</option>
+            <option value="Mini Parlour / Waxing">Mini Parlour / Waxing</option>
+            <option value="Mehndi Booking">Mehndi Booking</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5a0f22] mb-1.5" data-en="Preferred Date" data-hi="पसंदीदा तारीख">Preferred Date</label>
+          <input type="date" id="apptDate"
+            class="w-full px-3 py-2.5 rounded-xl border border-amber-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
+        </div>
+        <div class="flex flex-col justify-end">
+          <button onclick="sendAppointment()" class="w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-semibold text-sm shadow transition"
+            data-en="Confirm on WhatsApp" data-hi="व्हाट्सएप पर कन्फर्म करें">
+            Confirm on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <span class="block text-xs font-semibold text-[#5a0f22] mb-2" data-en="Select Time Slot" data-hi="समय चुनें">Select Time Slot</span>
+        <div class="flex flex-wrap gap-2" id="timeSlots"></div>
       </div>
     </section>
 
@@ -170,33 +292,106 @@
     © 2026 Sonia Boutique &amp; Tailors • Dombivli East
   </footer>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/919588304113" target="_blank" aria-label="WhatsApp"
-    class="fixed bottom-5 right-5 z-40 w-13 h-13 p-3.5 rounded-full bg-green-600 hover:bg-green-500 text-white shadow-xl transition text-xl flex items-center justify-center">
-    💬
-  </a>
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-[#3b0815]/95 backdrop-blur text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-amber-400/40 flex items-center justify-between gap-3">
+    <div>
+      <div class="text-[10px] text-amber-200/90" data-en="Booking Bag Total" data-hi="बुकिंग बैग कुल">Booking Bag Total</div>
+      <div class="text-base font-bold gold-text" id="floatingTotal">₹0</div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openBag()" class="px-3.5 py-2 rounded-xl bg-amber-400 text-[#3b0815] text-xs font-bold hover:bg-amber-300 transition">
+        🛍️ <span data-en="View Bag" data-hi="बैग देखें">View Bag</span> (<span id="floatingBagCount">0</span>)
+      </button>
+      <a href="https://wa.me/919588304113" target="_blank" aria-label="WhatsApp"
+        class="w-9 h-9 rounded-xl bg-green-600 hover:bg-green-500 flex items-center justify-center text-base shadow">
+        💬
+      </a>
+    </div>
+  </div>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl">
-      <div class="relative bg-stone-100">
-        <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain mx-auto">
+  <!-- Slide-Over Booking Bag Drawer -->
+  <div id="bagBackdrop" onclick="closeBag()" class="fixed inset-0 z-50 bg-black/60 hidden transition-opacity"></div>
+  <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-royal text-white px-5 py-4 flex items-center justify-between">
+      <div>
+        <h3 class="font-royal text-lg font-bold gold-text" data-en="Your Booking Bag" data-hi="आपका बुकिंग बैग">Your Booking Bag</h3>
+        <p class="text-[11px] text-amber-100/80" data-en="Review items & send order on WhatsApp" data-hi="आइटम जांचें और व्हाट्सएप पर भेजें">Review items &amp; send order on WhatsApp</p>
+      </div>
+      <button onclick="closeBag()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold">×</button>
+    </div>
+
+    <div id="bagItemsList" class="flex-1 overflow-y-auto p-4 space-y-3 bg-amber-50/30"></div>
+
+    <div class="p-4 border-t border-amber-200 bg-white space-y-3">
+      <!-- Reference Photo Preview -->
+      <div>
+        <label class="block text-xs font-semibold text-[#5a0f22] mb-1" data-en="Attach Reference Design (optional preview)" data-hi="रेफ़रेंस डिज़ाइन फोटो (वैकल्पिक प्रीव्यू)">Attach Reference Design (optional preview)</label>
+        <input type="file" accept="image/*" id="refPhotoInput" onchange="previewRefPhoto(event)"
+          class="block w-full text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-[#5a0f22] hover:file:bg-amber-200" />
+        <div id="refPhotoPreviewWrap" class="hidden mt-2 flex items-center gap-2 bg-amber-50 p-2 rounded-lg border border-amber-200">
+          <img id="refPhotoPreview" src="" alt="Reference" class="w-12 h-12 rounded object-cover" />
+          <span class="text-[11px] text-stone-600 flex-1" data-en="Preview ready. You can share this image directly in the WhatsApp chat." data-hi="प्रीव्यू तैयार है। आप यह फोटो व्हाट्सएप चैट में भेज सकते हैं।">Preview ready. You can share this image directly in the WhatsApp chat.</span>
+          <button onclick="clearRefPhoto()" class="text-xs font-bold text-red-600 px-1.5">×</button>
+        </div>
+      </div>
+
+      <input type="text" id="bagCustomerName" placeholder="Your Name (optional)"
+        class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#5a0f22]/30" />
+
+      <label class="inline-flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+        <input type="checkbox" id="bagExtraDesign" onchange="renderBag()" class="accent-[#5a0f22] w-4 h-4">
+        <span data-en="Add +₹50 extra charge (as per custom design)" data-hi="डिज़ाइन के अनुसार +₹50 अतिरिक्त शुल्क जोड़ें">Add +₹50 extra charge (as per custom design)</span>
+      </label>
+
+      <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+        <span class="text-sm font-medium text-stone-600" data-en="Estimated Total" data-hi="अनुमानित कुल">Estimated Total</span>
+        <span class="text-2xl font-bold text-[#5a0f22]" id="bagTotal">₹0</span>
+      </div>
+
+      <button onclick="sendWhatsAppBag()" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm shadow-lg transition"
+        data-en="Send Order on WhatsApp" data-hi="व्हाट्सएप पर ऑर्डर भेजें">
+        Send Order on WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-black/85 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl relative">
+      <div class="relative bg-stone-100 flex items-center justify-center">
+        <button onclick="navLightbox(-1)" aria-label="Previous" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white w-9 h-9 rounded-full font-bold text-lg z-10">‹</button>
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[65vh] object-contain mx-auto">
+        <button onclick="navLightbox(1)" aria-label="Next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white w-9 h-9 rounded-full font-bold text-lg z-10">›</button>
         <button onclick="closeLightbox()" class="absolute top-2 right-2 bg-black/70 text-white w-8 h-8 rounded-full font-bold">×</button>
       </div>
-      <div class="p-4 flex items-center justify-between">
-        <div>
-          <div id="lightboxTitle" class="font-bold text-[#5a0f22]"></div>
-          <div id="lightboxDesc" class="text-xs text-stone-600"></div>
+      <div class="p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="lightboxTitle" class="font-bold text-[#5a0f22] truncate"></div>
+          <div id="lightboxDesc" class="text-xs text-stone-600 mt-0.5"></div>
         </div>
-        <div id="lightboxPrice" class="font-bold text-lg text-[#5a0f22]"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="lightboxPrice" class="font-bold text-lg text-[#5a0f22]"></div>
+          <button id="lightboxAddBtn" onclick="addCurrentLightboxToBag()" class="px-3 py-1.5 rounded-lg bg-[#5a0f22] text-amber-200 text-xs font-semibold hover:bg-[#3b0815] transition">+ Bag</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-[#3b0815] text-amber-200 text-xs font-semibold shadow-xl border border-amber-400/50"></div>
+
   <script>
     let currentLang = 'en';
     let currentFilter = 'all';
-    const selectedIds = new Set();
+    let showFavOnly = false;
+    let selectedSlot = '5:30 PM';
+    let currentLightboxId = null;
+
+    let favorites = new Set(JSON.parse(localStorage.getItem('sonia_favs') || '[]'));
+    // bag entries: { key, id, name_en, name_hi, price, qty, note }
+    let bag = JSON.parse(localStorage.getItem('sonia_bag') || '[]');
+
+    const timeSlots = ['10:00 AM', '12:00 PM', '3:00 PM', '5:30 PM', '7:00 PM'];
 
     const categories = [
       { id: 'all', en: 'All', hi: 'सभी' },
@@ -253,32 +448,92 @@
       { id: 34, cat: 'mehndi', price: null, img: 'Images/feet-bridal-payal-lotus-mehndi.jpg', en: 'Feet / Bridal Payal & Lotus Mehndi', hi: 'फीट / ब्राइडल पायल एवं कमल मेहंदी', desc_en: 'Symmetrical ankle payal and lotus foot-art design.', desc_hi: 'टखनों पर पायल और पैरों पर कमल का संतुलित मेहंदी डिज़ाइन।' }
     ];
 
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('toast-enter');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('toast-enter');
+      }, 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem('sonia_favs', JSON.stringify(Array.from(favorites)));
+      localStorage.setItem('sonia_bag', JSON.stringify(bag));
+    }
+
     function renderFilters() {
       const container = document.getElementById('filterButtons');
       container.innerHTML = categories.map(c => {
-        const active = currentFilter === c.id;
-        return `<button onclick="setFilter('${c.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-          active ? 'bg-[#5a0f22] text-white border-[#5a0f22]' : 'bg-white text-[#5a0f22] border-amber-300 hover:bg-amber-50'
+        const active = !showFavOnly && currentFilter === c.id;
+        return `<button onclick="setFilter('${c.id}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+          active ? 'bg-[#5a0f22] text-white border-[#5a0f22] shadow-sm' : 'bg-white text-[#5a0f22] border-amber-300 hover:bg-amber-50'
         }">${currentLang === 'en' ? c.en : c.hi}</button>`;
       }).join('');
     }
 
     function setFilter(catId) {
+      showFavOnly = false;
       currentFilter = catId;
+      document.getElementById('favFilterBtn').classList.remove('bg-rose-600', 'border-rose-400');
       renderFilters();
       renderItems();
     }
 
+    function toggleFavView() {
+      showFavOnly = !showFavOnly;
+      const btn = document.getElementById('favFilterBtn');
+      if (showFavOnly) {
+        btn.classList.add('bg-rose-600', 'border-rose-400');
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        btn.classList.remove('bg-rose-600', 'border-rose-400');
+      }
+      renderFilters();
+      renderItems();
+    }
+
+    function getVisibleItems() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      let list = items.filter(i => {
+        if (showFavOnly && !favorites.has(i.id)) return false;
+        if (!showFavOnly && currentFilter !== 'all' && i.cat !== currentFilter) return false;
+        if (q) {
+          const hay = `${i.en} ${i.hi} ${i.desc_en} ${i.desc_hi}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+      if (sort === 'low') list.sort((a, b) => (a.price ?? 99999) - (b.price ?? 99999));
+      if (sort === 'high') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+      return list;
+    }
+
     function renderItems() {
       const grid = document.getElementById('itemsGrid');
-      const filtered = currentFilter === 'all' ? items : items.filter(i => i.cat === currentFilter);
+      const empty = document.getElementById('emptyState');
+      const filtered = getVisibleItems();
+      document.getElementById('favCountBadge').textContent = favorites.size;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
       grid.innerHTML = filtered.map(item => {
         const title = currentLang === 'en' ? item.en : item.hi;
         const desc = currentLang === 'en' ? item.desc_en : item.desc_hi;
         const priceLabel = item.price !== null ? `₹${item.price}` : (currentLang === 'en' ? 'On Inquiry' : 'पूछताछ पर');
-        const selected = selectedIds.has(item.id);
+        const isFav = favorites.has(item.id);
+        const inBag = bag.find(b => b.id === item.id && !b.note);
         return `
-          <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border ${selected ? 'border-green-600 ring-2 ring-green-200' : 'border-amber-200/80'} transition flex flex-col">
+          <div class="card-hover bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border ${inBag ? 'border-green-600 ring-1 ring-green-200' : 'border-amber-200/80'} transition flex flex-col">
             <div class="relative aspect-[4/3] bg-amber-50/70 overflow-hidden cursor-pointer" onclick="openLightbox(${item.id})">
               <img src="${item.img}" alt="${title}" loading="lazy"
                 class="sample-crop"
@@ -288,6 +543,10 @@
                 <span class="text-sm font-semibold">${currentLang === 'en' ? 'Service Preview' : 'सेवा का प्रीव्यू'}</span>
                 <span class="text-[11px] mt-1 opacity-75">${currentLang === 'en' ? 'Contact us for details' : 'अधिक जानकारी के लिए संपर्क करें'}</span>
               </div>
+              <button onclick="event.stopPropagation(); toggleFav(${item.id})" aria-label="Favorite"
+                class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-sm transition">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
               <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#5a0f22]/90 text-amber-200 shadow">
                 ${priceLabel}
               </span>
@@ -299,16 +558,15 @@
               </div>
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
                 ${item.price !== null ? `
-                  <button onclick="toggleSelect(${item.id})" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition ${
-                    selected ? 'bg-green-600 text-white' : 'bg-amber-100 text-[#5a0f22] hover:bg-amber-200'
+                  <button onclick="addToBag(${item.id})" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold transition ${
+                    inBag ? 'bg-green-600 text-white hover:bg-green-500' : 'bg-amber-100 text-[#5a0f22] hover:bg-amber-200'
                   }">
-                    ${selected ? (currentLang === 'en' ? '✓ Added' : '✓ जोड़ा गया') : (currentLang === 'en' ? '+ Add to Estimate' : '+ अनुमान में जोड़ें')}
+                    ${inBag ? (currentLang === 'en' ? `✓ In Bag (${inBag.qty}) — Add +1` : `✓ बैग में (${inBag.qty}) — +1 जोड़ें`) : (currentLang === 'en' ? '+ Add to Bag' : '+ बैग में जोड़ें')}
                   </button>
                 ` : `
-                  <a href="https://wa.me/919588304113?text=${encodeURIComponent('Hello Sonia Boutique, I want to inquire about: ' + item.en)}" target="_blank"
-                    class="flex-1 text-center py-1.5 px-3 rounded-lg text-xs font-semibold bg-amber-100 text-[#5a0f22] hover:bg-amber-200 transition">
-                    ${currentLang === 'en' ? 'Ask Rate on WhatsApp' : 'व्हाट्सएप पर रेट पूछें'}
-                  </a>
+                  <button onclick="addToBag(${item.id})" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-amber-100 text-[#5a0f22] hover:bg-amber-200 transition">
+                    ${currentLang === 'en' ? '+ Add for Inquiry' : '+ पूछताछ में जोड़ें'}
+                  </button>
                 `}
               </div>
             </div>
@@ -317,45 +575,204 @@
       }).join('');
     }
 
-    function toggleSelect(id) {
-      if (selectedIds.has(id)) selectedIds.delete(id);
-      else selectedIds.add(id);
-      renderItems();
-      updateEstimate();
-    }
-
-    function updateEstimate() {
-      const extra = document.getElementById('extraDesignToggle').checked ? 50 : 0;
-      const chosen = items.filter(i => selectedIds.has(i.id));
-      const sum = chosen.reduce((acc, i) => acc + (i.price || 0), 0) + (chosen.length > 0 ? extra : 0);
-      document.getElementById('totalPrice').textContent = `₹${sum}`;
-      const summary = document.getElementById('selectedSummary');
-      if (chosen.length === 0) {
-        summary.textContent = currentLang === 'en'
-          ? 'Select items from the list above to calculate your approximate total.'
-          : 'अपना अनुमानित कुल खर्च जानने के लिए ऊपर से आइटम चुनें।';
+    function toggleFav(id) {
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast(currentLang === 'en' ? 'Removed from favorites' : 'पसंदीदा से हटाया गया');
       } else {
-        const names = chosen.map(i => currentLang === 'en' ? i.en : i.hi).join(', ');
-        summary.textContent = `${currentLang === 'en' ? 'Selected' : 'चुने गए'}: ${names}`;
+        favorites.add(id);
+        showToast(currentLang === 'en' ? 'Saved to favorites ❤️' : 'पसंदीदा में सेव किया गया ❤️');
       }
+      saveState();
+      renderItems();
     }
 
-    function sendWhatsApp() {
-      const chosen = items.filter(i => selectedIds.has(i.id));
-      const extra = document.getElementById('extraDesignToggle').checked;
-      if (chosen.length === 0) {
-        window.open('https://wa.me/919588304113?text=' + encodeURIComponent('Hello Sonia Boutique & Tailors, I want to book a service.'), '_blank');
+    function addToBag(id, note = '', extraPrice = 0) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      const key = `${id}__${note}__${extraPrice}`;
+      const existing = bag.find(b => b.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({
+          key,
+          id: item.id,
+          name_en: item.en,
+          name_hi: item.hi,
+          price: item.price !== null ? item.price + extraPrice : null,
+          qty: 1,
+          note
+        });
+      }
+      saveState();
+      renderItems();
+      renderBag();
+      showToast(currentLang === 'en' ? `Added ${item.en} to bag` : `${item.hi} बैग में जोड़ा गया`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = bag.findIndex(b => b.key === key);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      saveState();
+      renderItems();
+      renderBag();
+    }
+
+    function renderBag() {
+      const list = document.getElementById('bagItemsList');
+      const totalCount = bag.reduce((s, b) => s + b.qty, 0);
+      const extraOrder = document.getElementById('bagExtraDesign').checked ? 50 : 0;
+      const subtotal = bag.reduce((s, b) => s + ((b.price || 0) * b.qty), 0);
+      const total = bag.length > 0 ? subtotal + extraOrder : 0;
+
+      document.getElementById('bagCountBadge').textContent = totalCount;
+      document.getElementById('floatingBagCount').textContent = totalCount;
+      document.getElementById('bagTotal').textContent = `₹${total}`;
+      document.getElementById('floatingTotal').textContent = `₹${total}`;
+
+      if (bag.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-stone-500">
+          <div class="text-4xl mb-2">🛍️</div>
+          <p class="text-sm font-medium">${currentLang === 'en' ? 'Your bag is empty' : 'आपका बैग खाली है'}</p>
+          <p class="text-xs mt-1">${currentLang === 'en' ? 'Add services from the rate list to build your order.' : 'अपना ऑर्डर बनाने के लिए रेट लिस्ट से सेवाएं चुनें।'}</p>
+        </div>`;
         return;
       }
-      const total = chosen.reduce((a, i) => a + (i.price || 0), 0) + (extra ? 50 : 0);
-      const lines = chosen.map(i => `• ${i.en} (${i.price !== null ? '₹' + i.price : 'Rate on inquiry'})`).join('\n');
-      const msg = `Hello Sonia Boutique & Tailors,
-I would like to inquire/book:
-${lines}${extra ? '\n• Custom Design Extra (+₹50)' : ''}\n\nEstimated Total (priced items only): ₹${total}${chosen.some(i => i.price === null) ? '\nSome selected services are on rate inquiry.' : ''}`;
+
+      list.innerHTML = bag.map(b => {
+        const name = currentLang === 'en' ? b.name_en : b.name_hi;
+        const unitLabel = b.price !== null ? `₹${b.price}` : (currentLang === 'en' ? 'On Inquiry' : 'पूछताछ पर');
+        return `<div class="bg-white rounded-xl p-3 border border-amber-200/80 shadow-sm flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-bold text-[#5a0f22] truncate">${name}</div>
+            ${b.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">${b.note}</div>` : ''}
+            <div class="text-xs text-stone-500 mt-0.5">${unitLabel}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="changeQty('${b.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 rounded-lg bg-amber-100 text-[#5a0f22] font-bold hover:bg-amber-200">−</button>
+            <span class="w-6 text-center text-sm font-semibold">${b.qty}</span>
+            <button onclick="changeQty('${b.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 rounded-lg bg-[#5a0f22] text-amber-200 font-bold hover:bg-[#3b0815]">+</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openBag() {
+      document.getElementById('bagBackdrop').classList.remove('hidden');
+      document.getElementById('bagDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeBag() {
+      document.getElementById('bagBackdrop').classList.add('hidden');
+      document.getElementById('bagDrawer').classList.add('translate-x-full');
+    }
+
+    function previewRefPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('refPhotoPreview').src = e.target.result;
+        document.getElementById('refPhotoPreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearRefPhoto() {
+      document.getElementById('refPhotoInput').value = '';
+      document.getElementById('refPhotoPreviewWrap').classList.add('hidden');
+    }
+
+    function sendWhatsAppBag() {
+      if (bag.length === 0) {
+        window.open('https://wa.me/919588304113?text=' + encodeURIComponent('Hello Sonia Boutique & Tailors, I would like to book a service.'), '_blank');
+        return;
+      }
+      const customerName = document.getElementById('bagCustomerName').value.trim();
+      const extraOrder = document.getElementById('bagExtraDesign').checked ? 50 : 0;
+      const subtotal = bag.reduce((s, b) => s + ((b.price || 0) * b.qty), 0);
+      const total = subtotal + extraOrder;
+      const hasInquiry = bag.some(b => b.price === null);
+
+      const lines = bag.map(b => {
+        const p = b.price !== null ? `₹${b.price * b.qty}` : 'Rate on inquiry';
+        const noteStr = b.note ? ` [${b.note}]` : '';
+        return `• ${b.qty} × ${b.name_en}${noteStr} — ${p}`;
+      }).join('\n');
+
+      const msg = `Hello Sonia Boutique & Tailors,${customerName ? `\nName: ${customerName}` : ''}
+I would like to book/inquire for:
+${lines}${extraOrder ? '\n• Custom Design Extra (+₹50)' : ''}
+
+Estimated Total (priced items only): ₹${total}${hasInquiry ? '\n(Some selected items are on rate inquiry.)' : ''}`;
+
       window.open('https://wa.me/919588304113?text=' + encodeURIComponent(msg), '_blank');
     }
 
+    // Custom Builder
+    function populateBuilder() {
+      const sel = document.getElementById('customBase');
+      const priced = items.filter(i => i.price !== null && i.cat !== 'beauty');
+      sel.innerHTML = priced.map(i => `<option value="${i.id}">${currentLang === 'en' ? i.en : i.hi} (₹${i.price})</option>`).join('');
+      updateBuilder();
+    }
+
+    function updateBuilder() {
+      const id = Number(document.getElementById('customBase').value);
+      const item = items.find(i => i.id === id);
+      const extra = document.getElementById('optExtraDesign').checked ? 50 : 0;
+      document.getElementById('builderPrice').textContent = `₹${(item ? item.price : 0) + extra}`;
+    }
+
+    function addCustomToBag() {
+      const id = Number(document.getElementById('customBase').value);
+      const extra = document.getElementById('optExtraDesign').checked ? 50 : 0;
+      const notes = [];
+      const customNote = document.getElementById('customNote').value.trim();
+      if (customNote) notes.push(customNote);
+      if (extra) notes.push('Extra design +₹50');
+      if (document.getElementById('optUrgent').checked) notes.push('Urgent fitting');
+      if (document.getElementById('optPadding').checked) notes.push('Need padding/astar advice');
+      addToBag(id, notes.join(', '), extra);
+      document.getElementById('customNote').value = '';
+      openBag();
+    }
+
+    // Appointment Picker
+    function renderTimeSlots() {
+      const wrap = document.getElementById('timeSlots');
+      wrap.innerHTML = timeSlots.map(slot => {
+        const active = selectedSlot === slot;
+        return `<button type="button" onclick="selectTimeSlot('${slot}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+          active ? 'bg-[#5a0f22] text-amber-200 border-[#5a0f22] shadow' : 'bg-amber-50/60 text-[#5a0f22] border-amber-300 hover:bg-amber-100'
+        }">${slot}</button>`;
+      }).join('');
+    }
+
+    function selectTimeSlot(slot) {
+      selectedSlot = slot;
+      renderTimeSlots();
+    }
+
+    function sendAppointment() {
+      const name = document.getElementById('apptName').value.trim();
+      const type = document.getElementById('apptType').value;
+      const date = document.getElementById('apptDate').value;
+      const msg = `Hello Sonia Boutique & Tailors,
+I would like to book an appointment:
+• Name: ${name || 'Customer'}
+• Service: ${type}
+• Date: ${date || 'To be confirmed'}
+• Preferred Time: ${selectedSlot}`;
+      window.open('https://wa.me/919588304113?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    // Lightbox
     function openLightbox(id) {
+      currentLightboxId = id;
       const item = items.find(i => i.id === id);
       if (!item) return;
       document.getElementById('lightboxImg').src = item.img;
@@ -367,11 +784,31 @@ ${lines}${extra ? '\n• Custom Design Extra (+₹50)' : ''}\n\nEstimated Total 
       lb.classList.add('flex');
     }
 
+    function navLightbox(dir) {
+      const visible = getVisibleItems();
+      if (!visible.length) return;
+      const idx = visible.findIndex(i => i.id === currentLightboxId);
+      const next = (idx + dir + visible.length) % visible.length;
+      openLightbox(visible[next].id);
+    }
+
+    function addCurrentLightboxToBag() {
+      if (currentLightboxId !== null) addToBag(currentLightboxId);
+    }
+
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
       lb.classList.add('hidden');
       lb.classList.remove('flex');
     }
+
+    document.addEventListener('keydown', e => {
+      const lbOpen = !document.getElementById('lightbox').classList.contains('hidden');
+      if (!lbOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') navLightbox(1);
+      if (e.key === 'ArrowLeft') navLightbox(-1);
+    });
 
     function toggleLang() {
       currentLang = currentLang === 'en' ? 'hi' : 'en';
@@ -379,14 +816,22 @@ ${lines}${extra ? '\n• Custom Design Extra (+₹50)' : ''}\n\nEstimated Total 
       document.querySelectorAll('[data-en]').forEach(el => {
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
+      document.getElementById('searchInput').placeholder = currentLang === 'en' ? 'Search blouse, suit, wax...' : 'ब्लाउज़, सूट, वैक्स खोजें...';
       renderFilters();
       renderItems();
-      updateEstimate();
+      populateBuilder();
+      renderBag();
     }
+
+    // Set default appointment date to today
+    const today = new Date();
+    document.getElementById('apptDate').value = today.toISOString().split('T')[0];
 
     renderFilters();
     renderItems();
-    updateEstimate();
+    populateBuilder();
+    renderTimeSlots();
+    renderBag();
   </script>
 </body>
 </html>
